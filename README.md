@@ -4,7 +4,7 @@ Portfólio pessoal com apresentação, projetos, stack, trajetória e contato. S
 
 ## O que tem no site
 
-Sobre, projetos publicados, stack principal, trajetória e links de contato. Layout com animações leves, partículas no hero e menu mobile.
+Sobre, projetos públicos, experiências profissionais, stack, trajetória e contato. O layout tem partículas na abertura, animações de entrada e menu mobile.
 
 ## Tecnologias
 
@@ -32,8 +32,10 @@ script.js
 robots.txt
 sitemap.xml
 assets/avatar.jpg
-assets/project-placeholder.svg
+assets/projects/
 ```
+
+As capturas dos projetos ficam em `assets/projects/`, em WebP e proporção 16:10. Atualize o texto alternativo ao substituir uma imagem. Para APIs e projetos sem captura, use uma descrição visual do fluxo no card. As experiências profissionais ficam em `#projetos-profissionais`, com menções aos trabalhos cujos repositórios são privados.
 
 ## Antes de publicar
 
