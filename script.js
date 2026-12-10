@@ -305,30 +305,9 @@
   }
 
   /* ---------------------------------------------------------------- *
-   * 4. Brilho do cursor (lerp) + barra de progresso
+   * 4. Barra de progresso
    * ---------------------------------------------------------------- */
-  const glow = $("#cursorGlow");
   const progressBar = $("#progressBar");
-
-  if (glow && finePointer && !reduced) {
-    let tx = window.innerWidth / 2;
-    let ty = window.innerHeight / 2;
-    let cx = tx;
-    let cy = ty;
-
-    window.addEventListener("mousemove", (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      glow.classList.add("is-on");
-    });
-
-    (function loop() {
-      cx += (tx - cx) * 0.12;
-      cy += (ty - cy) * 0.12;
-      glow.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(loop);
-    })();
-  }
 
   /* ---------------------------------------------------------------- *
    * 5. Barra de navegação, links ativos, menu e "voltar ao topo"
@@ -471,7 +450,7 @@
   }
 
   /* ---------------------------------------------------------------- *
-   * 6. Tilt 3D + spotlight nos cards
+   * 6. Tilt 3D nos cards
    * ---------------------------------------------------------------- */
   if (finePointer && !reduced) {
     $$(".tilt").forEach((el) => {
@@ -481,9 +460,6 @@
         const rect = el.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width;
         const py = (e.clientY - rect.top) / rect.height;
-
-        el.style.setProperty("--mx", `${px * 100}%`);
-        el.style.setProperty("--my", `${py * 100}%`);
 
         if (raf) return;
         raf = requestAnimationFrame(() => {
